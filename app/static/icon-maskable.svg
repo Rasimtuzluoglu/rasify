@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="rasify">
+  <rect width="512" height="512" fill="#1c1a16"/>
+  <g transform="translate(64 64) scale(0.75)">
+    <path d="M208 336V176l128-32v160" fill="none" stroke="#faf9f5" stroke-width="38"
+      stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="176" cy="352" r="42" fill="#faf9f5"/>
+    <circle cx="304" cy="320" r="42" fill="#faf9f5"/>
+  </g>
+</svg>

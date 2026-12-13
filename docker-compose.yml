@@ -1,0 +1,45 @@
+services:
+  rasify:
+    build:
+      context: .
+      target: app
+      args:
+        WITH_DENO: ${WITH_DENO:-0}
+    image: rasify:latest
+    container_name: rasify
+    restart: unless-stopped
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:${PORT:-8765}/api/health', timeout=4).status == 200 else 1)",
+        ]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+    ports:
+      # Sadece bu bilgisayardan erişim için BIND_ADDR=127.0.0.1 yap (.env)
+      - "${BIND_ADDR:-0.0.0.0}:${HOST_PORT:-8765}:${PORT:-8765}"
+    volumes:
+      - ./data:/data
+      # Bot doğrulaması çıkarsa cookies.txt dosyasını klasöre koyup
+      # aşağıdaki satırın başındaki # işaretini kaldır:
+      # - ./cookies.txt:/cookies.txt:ro
+    environment:
+      PORT: ${PORT:-8765}
+      MP3_BITRATE: ${MP3_BITRATE:-192K}
+      MAX_PARALLEL: ${MAX_PARALLEL:-2}
+      MAX_URLS: ${MAX_URLS:-50}
+      MAX_PLAYLIST_ITEMS: ${MAX_PLAYLIST_ITEMS:-50}
+      FILE_TTL_MINUTES: ${FILE_TTL_MINUTES:-30}
+      MIN_FREE_MB: ${MIN_FREE_MB:-200}
+      HISTORY_LIMIT: ${HISTORY_LIMIT:-10}
+      NORMALIZE_AUDIO: ${NORMALIZE_AUDIO:-0}
+      LAN_IP: ${LAN_IP:-}
+      YTDLP_AUTO_UPDATE: ${YTDLP_AUTO_UPDATE:-0}
+      ASCII_FILENAMES: ${ASCII_FILENAMES:-1}
+      COOKIES_FILE: /cookies.txt
+      TZ: ${TZ:-Europe/Istanbul}

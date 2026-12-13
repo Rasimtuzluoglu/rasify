@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    name: Testler
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test imajını derle
+        run: docker build --target test -t rasify-test .
+      - name: pytest
+        run: docker run --rm rasify-test
+
+  build:
+    name: Çalışan imaj
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: İmajı derle
+        run: docker build -t rasify:ci .
+      - name: Boyut
+        run: |
+          docker image inspect rasify:ci --format 'imaj boyutu: {{.Size}} bayt'
