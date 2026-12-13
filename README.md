@@ -22,6 +22,23 @@ Geliştirici: **Rasim Tuzluoğlu** — [github.com/Rasimtuzluoglu](https://githu
 
 ## 1. İlk kurulum (Windows)
 
+### Arkadaşına kurulum — tek dosya
+
+Docker Desktop kuruluysa tek dosya yeterli: **`install/rasify-kur.bat`**
+
+1. Dosyayı arkadaşına gönder, çift tıklasın.
+2. Betik dosyaları GitHub'dan indirir, `C:\Users\<kullanıcı>\rasify` klasörüne kurar,
+   masaüstüne **rasify** kısayolu ekler ve uygulamayı açar.
+3. İlk seferde imaj derlenir (2-4 dk, internet gerekir). Sonraki açılışlar saniyeler sürer.
+
+Docker kurulu değilse indirme sayfasını açar; kurduktan sonra dosyayı tekrar çalıştırması
+yeterli. Betik, 8765 portu doluysa kendiliğinden 8766/8767'ye geçer.
+
+**Çevrimdışı kurulum:** Bu klasörde `docker save rasify:latest -o rasify-image.tar`
+çalıştır, oluşan dosyayı `.bat`'ın yanına koy. Betik imajı yükler, derleme yapmaz.
+
+### Elle kurulum
+
 1. [Docker Desktop](https://www.docker.com/products/docker-desktop/) indir ve kur.
    Kurulum sırasında "Use WSL 2" seçeneğini işaretli bırak.
 2. Kurulum bitince bilgisayarı yeniden başlat.
@@ -187,6 +204,8 @@ app/jobs.py             bellek içi iş kaydı + ZIP üretimi
 app/static/             arayüz (framework yok, build yok; PWA manifest + SW)
 tests/                  pytest: link ayıklama, adlandırma, ZIP, worker
 scripts/set-lan-ip.ps1  start.bat için yerel IP tespiti
+scripts/pick-port.ps1   boş port seçimi (8765 doluysa 8766...)
+install/rasify-kur.bat  arkadaş için tek dosyalık kurulum
 .github/workflows/      CI: test + imaj derleme
 start.bat / update.bat  Windows başlatma / güncelleme
 ```

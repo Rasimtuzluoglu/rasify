@@ -1,16 +1,9 @@
 @echo off
-setlocal EnableExtensions EnableDelayedExpansion
+setlocal EnableExtensions
 
 chcp 65001 >nul
 title rasify
 cd /d "%~dp0"
-
-set "HOSTPORT=8765"
-if exist ".env" (
-  for /f "usebackq tokens=1,* delims==" %%A in (".env") do (
-    if /i "%%A"=="HOST_PORT" set "HOSTPORT=%%B"
-  )
-)
 
 echo.
 echo   rasify baslatiliyor...
@@ -37,6 +30,10 @@ if errorlevel 1 (
 
 rem Telefondan erisim / QR icin yerel IP'yi .env dosyasina yaz
 powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0scripts\set-lan-ip.ps1" >nul 2>nul
+
+rem Bos port sec (8765 doluysa 8766, 8767...)
+set "HOSTPORT=8765"
+for /f "usebackq delims=" %%p in (`powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0scripts\pick-port.ps1"`) do set "HOSTPORT=%%p"
 
 docker image inspect rasify:latest >nul 2>nul
 if errorlevel 1 (
