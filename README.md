@@ -177,7 +177,7 @@ Her şey tek Docker imajının içinde çalışır; bilgisayarda Docker dışın
 
 ```
 Dockerfile              python:3.12-alpine + ffmpeg + yt-dlp (~330 MB imaj)
-docker-compose.yml      tek servis, 8765 portu, ./data volume, healthcheck
+docker-compose.yml      tek servis (proje adı: rasify), 8765 portu, ./data volume, healthcheck
 app/main.py             FastAPI: job oluştur / durum / ZIP / tekil dosya / QR
 app/worker.py           kuyruk (max 2 paralel) + yt-dlp süreç yönetimi
 app/youtube.py          link ayıklama, playlist açma, hata çevirisi

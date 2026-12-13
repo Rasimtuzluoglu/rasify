@@ -1,3 +1,5 @@
+name: rasify
+
 services:
   rasify:
     build:
