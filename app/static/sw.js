@@ -1,5 +1,5 @@
-/* rasify — minimal service worker: statik kabuk önbelleği, API her zaman ağdan */
-const CACHE = "rasify-v1";
+/* rasify — minimal service worker: ağ öncelikli, çevrimdışı için önbellek yedeği */
+const CACHE = "rasify-v2";
 const ASSETS = ["/", "/style.css", "/app.js", "/manifest.webmanifest", "/icon.svg"];
 
 self.addEventListener("install", (event) => {
@@ -29,18 +29,20 @@ self.addEventListener("fetch", (event) => {
   if (url.origin !== self.location.origin) return;
   if (url.pathname.startsWith("/api/")) return;
 
+  // Ağ öncelikli: çevrimiçiyken her zaman güncel dosya, çevrimdışıyken önbellek
   event.respondWith(
-    caches.match(request).then((cached) => {
-      const network = fetch(request)
-        .then((response) => {
-          if (response.ok) {
-            const copy = response.clone();
-            caches.open(CACHE).then((cache) => cache.put(request, copy));
-          }
-          return response;
-        })
-        .catch(() => cached || caches.match("/"));
-      return cached || network;
-    }),
+    fetch(request)
+      .then((response) => {
+        if (response.ok) {
+          const copy = response.clone();
+          caches.open(CACHE).then((cache) => cache.put(request, copy));
+        }
+        return response;
+      })
+      .catch(() =>
+        caches
+          .match(request)
+          .then((cached) => cached || caches.match("/")),
+      ),
   );
 });

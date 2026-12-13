@@ -14,7 +14,7 @@ from config import settings
 VIDEO_ID_RE = re.compile(r"^[A-Za-z0-9_-]{11}$")
 LIST_ID_RE = re.compile(r"^[A-Za-z0-9_-]{10,}$")
 
-URL_RE = re.compile(r"https?://[^\s<>\"'\)\]]+", re.IGNORECASE)
+URL_RE = re.compile(r"https?://[^\s<>\"'\)\],;]+", re.IGNORECASE)
 VIDEO_PATH_RE = re.compile(
     r"(?:youtube\.com/(?:watch\?(?:[^\s#]*&)?v=|shorts/|embed/|live/|v/)"
     r"|music\.youtube\.com/watch\?(?:[^\s#]*&)?v="

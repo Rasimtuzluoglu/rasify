@@ -12,6 +12,12 @@ hiçbir veri dışarıya gönderilmez (sadece YouTube'a bağlanır).
 
 Geliştirici: **Rasim Tuzluoğlu** — [github.com/Rasimtuzluoglu](https://github.com/Rasimtuzluoglu)
 
+## Ekran görüntüleri
+
+![rasify — açık tema](docs/screenshot-light.png)
+
+![rasify — koyu tema](docs/screenshot-dark.png)
+
 ---
 
 ## 1. İlk kurulum (Windows)
@@ -30,7 +36,8 @@ otomatik olarak **http://localhost:8765** adresini açar.
 
 ## 2. Kullanım
 
-1. Textarea'ya YouTube linklerini yapıştır (her satıra bir tane).
+1. Textarea'ya YouTube linklerini yapıştır. Alt alta, yan yana, virgülle veya bir
+   paragrafın içinde olabilir; metnin içinden tüm linkler ayıklanır.
    `youtu.be`, `shorts`, `music.youtube` ve playlist linkleri çalışır.
 2. **Dönüştür**.
 3. Her satırda durum görünür: Sırada → İndiriliyor (%…) → MP3'e çevriliyor → Hazır.

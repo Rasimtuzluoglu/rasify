@@ -50,6 +50,25 @@ def test_mixed_text_extraction():
     ]
 
 
+def test_links_side_by_side_without_spaces():
+    sources, _ = kinds_and_ids(
+        "https://youtu.be/jNQXAC9IVRw,https://youtu.be/dQw4w9WgXcQ;"
+        "https://youtu.be/qgfLk8Uksxo"
+    )
+    assert sources == [
+        ("video", "jNQXAC9IVRw"),
+        ("video", "dQw4w9WgXcQ"),
+        ("video", "qgfLk8Uksxo"),
+    ]
+
+
+def test_bulleted_list():
+    sources, _ = kinds_and_ids(
+        "• https://youtu.be/jNQXAC9IVRw\n- https://youtu.be/dQw4w9WgXcQ"
+    )
+    assert [s[1] for s in sources] == ["jNQXAC9IVRw", "dQw4w9WgXcQ"]
+
+
 def test_non_youtube_links_are_ignored():
     sources, rejected = kinds_and_ids("https://vimeo.com/12345 https://example.com")
     assert sources == []
